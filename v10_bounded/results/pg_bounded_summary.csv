@@ -1,0 +1,9 @@
+domain,status,strict,reversible,gt_001,gt_005,gt_010,lower,alpha_max,upper,also_v10_upper_005
+v10_lower,archived,1.0,62.0,27.0,0.0,0.0,,,,
+v10_middle,archived,7.0,2229.0,2197.0,2055.0,1881.0,,,,
+v10_upper,archived,9.0,3060.0,3042.0,2925.0,2757.0,,,,
+middle_floor_0.1,infeasible,,,,,,0.1,0.0,,
+middle_floor_0.25,infeasible,,,,,,0.25,0.0,,
+local05,feasible,1.0,163.0,120.0,22.0,0.0,0.95,,1.05,22.0
+local20,feasible,2.0,688.0,638.0,480.0,325.0,0.8,,1.2,480.0
+local50_200,feasible,6.0,2369.0,2332.0,2196.0,1994.0,0.5,,2.0,2163.0

@@ -1,0 +1,18 @@
+cff-version: "1.2.0"
+message: "Cite this software and its version. Cite upstream benchmarks separately when used."
+type: software
+title: "Coverage and rank sensitivity in hierarchical biological benchmarks"
+version: "1.2.0"
+authors:
+  - family-names: "Gong"
+    given-names: "Yao"
+contact:
+  - family-names: "Gong"
+    given-names: "Yao"
+license: MIT
+abstract: "Software for auditing marginal coverage, attainable rankings and bounded reweighting on fixed benchmark scores, with an optional offline refit of the published cohorts. Software is MIT licensed. Original documentation and summary tables are CC BY 4.0. Upstream data are excluded."
+keywords:
+  - benchmark evaluation
+  - rank stability
+  - hierarchical weighting
+  - reproducibility

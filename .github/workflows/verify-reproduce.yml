@@ -1,0 +1,52 @@
+name: Verify offline reproduction (Ubuntu x86_64)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Verify shipped SHA-256 manifest
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Run portability regression tests
+        run: python -B test_portability.py
+
+      - name: Run default offline audit (15 CSVs, portable mode)
+        run: python -B reproduce.py
+
+      - name: Reconstruct all six figures from archived summaries
+        run: |
+          python -B draw.py ../ci_figures_check
+          test -s ../ci_figures_check/Fig1.pdf
+          test -s ../ci_figures_check/Fig2.pdf
+          test -s ../ci_figures_check/Fig3.pdf
+          test -s ../ci_figures_check/Fig4.pdf
+          test -s ../ci_figures_check/FigS1.pdf
+          test -s ../ci_figures_check/FigS2.pdf

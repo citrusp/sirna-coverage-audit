@@ -1,0 +1,6 @@
+Question,Minimum reporting standard
+1. What is new?,"Name the intended evaluation population, protected grouping key, train/test sizes, and which transformations were fit inside each fold. Show fold-size controls."
+2. What overlaps?,"Report bidirectional counts and shares of shared identifiers, duplexes, sources, and targets, including near matches, missing links and comparison coverage."
+3. Who carries weight?,"Present both record-weighted and equal-group-weighted errors, stating the resampling unit and whether models were refitted."
+4. Where is association measured?,"Pair pooled correlation with within-group mean correlation, stating minimum group size, number of jointly evaluable groups, and record coverage."
+5. What was compared?,"Pair eligibility and coverage, fraction from a shared fit, weight distribution and coverage shortfall δ, and score gaps with retained counts after deletion or local perturbation."
